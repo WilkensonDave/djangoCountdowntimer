@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event countdown Timer</title>
+    <style>
+
+        h1 {
+            color:orange;
+            text-align: center;
+        }
+
+        #timer{
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 25px;
+            box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        h3{
+            font-size: 25px;
+            color: #14213d;
+        }
+
+        #countdown{
+            font-size: 22px;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>Event CountDown Timer</h1>
+    <div id="timer">
+        <h3 id="event">{{data.name}}:</h3>
+        <div id="countdown">
+            {{ data.days | stringformat:"02d"}} :
+            {{ data.hours | stringformat:"02d" }} : 
+            {{ data.minutes | stringformat:"02d" }} :
+            {{ data.seconds | stringformat:"02d" }} 
+        </div>
+    </div>
+    <script>
+        function updateTimer(){
+            let days = parseInt(document.getElementById("countdown").textContent.split(":")[0])
+            let hours = parseInt(document.getElementById('countdown').textContent.split(":")[1]);
+            let minutes = parseInt(document.getElementById("countdown").textContent.split(":")[2]);
+            let seconds = parseInt(document.getElementById("countdown").textContent.split(":")[3]);
+
+            if (seconds > 0){
+                seconds--;
+            }else{
+                if (minutes > 0){
+                    minutes--;
+                    seconds = 59;
+                }else{
+                    if (hours > 0){
+                        hours--;
+                        minutes = 59;
+                        seconds = 59;
+                    }else{
+                        if(days > 0){
+                            days--;
+                            hours = 23;
+                            minutes = 59;
+                            seconds = 59
+                        }else{
+                            document.getElementById("countdown").textContent = "End of the Event";
+                        }
+                    }
+                }
+            }
+        
+            document.getElementById("countdown").textContent = 
+            (days < 10 ? "0" : '') + days + (days > 1? " days" : " day") + " : " +
+            (hours < 10 ? '0' : '') + hours + (hours > 1? " hours" : " hour") + ' : ' +
+            (minutes < 10? '0' : '') + minutes + (minutes > 1? " minutes" : " minute") + ' : ' +
+            (seconds < 10? '0' : '') + seconds + (seconds > 1? " seconds" : " second");
+
+        }
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
